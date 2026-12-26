@@ -36,7 +36,7 @@ Tiap tahap ditutup dengan gambar yang benar-benar dilihat, disandingkan dengan a
 5. **Alam, lingkungan sekitar, warga.** Hampir selalu bisa dipakai ulang apa adanya.
 6. **Interior dan struktur** satu tipe rumah, untuk "masuk rumah" dan "bedah spek".
 7. **Sambung di web**: `web/data/*.json` dulu, kode hanya bila datanya tidak cukup.
-8. **Video promo**, bila diminta: satu cerita, cuplik, draf, baru render penuh. [references/video.md](references/video.md).
+8. **Video promo**, bila diminta: satu cerita, cuplik, draf, baru render penuh. [references/video.md](references/video.md). Mau memamerkan permainannya? Trailer gameplay (`promo/trailer/`) ada di berkas yang sama.
 9. **Uji**: `periksa.mjs`, `tabrak.mjs`, `uji-fungsi.mjs` laptop dan hp, lembar gambar tiap adegan dan tiap style.
 10. **Build**: `dist/` dan ZIP, `uji-dist.mjs`. Menerbitkan hanya atas izin pengguna.
 

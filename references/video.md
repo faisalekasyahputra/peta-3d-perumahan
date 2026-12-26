@@ -85,3 +85,41 @@ Hutan, diratakan alat berat, garis kavling, pondasi, rumah sambil paving dipasan
 | Tokoh rusak bertahap saat tulangnya diputar lewat kode | simpan putaran sesudah mixer, kembalikan sebelum mixer berikutnya |
 | Pemeran pendamping tidak tampak | letakkan di seberang kamera, lambatkan waktu saat berpapasan |
 | `assert` di `suara.py` | kalimat narator lebih panjang dari jatahnya; perpendek atau geser waktunya di `NASKAH` |
+
+## Trailer gameplay (promo/trailer/)
+
+Permainan sungguhan yang direkam dari dua perangkat, lalu terungkap sedang dimainkan warga di dalam rumah 3D-nya sendiri. Hasil: feed 4:5, story 9:16, dan gameplay saja 16:9.
+
+```bash
+python server.py 5270                                     # latar belakang
+node promo/trailer/main.mjs laptop --lembar               # 2 potret per detik: nilai jalannya dulu (juga: hp)
+node promo/trailer/main.mjs laptop && node promo/trailer/main.mjs hp      # rekaman penuh 60 bingkai per detik, bergantian
+python promo/trailer/suara.py                             # musik dan efek, waktunya dari <alat>.json
+node promo/trailer/outro.mjs feed --cuplik=0,1.4,3,6,9,12,14              # potret outro; --ringan untuk draf; --ulang sesudah merekam ulang gameplay
+node promo/trailer/gabung.mjs feed|cerita|lanskap [--ringan]
+bash promo/trailer/kait.sh feed                           # pembuka dari kejadian terkuat; juga cerita, gameplay-lanskap
+node promo/trailer/kover.mjs                              # cover Reel 1080x1920 tanpa tombol: puncak hempasan
+```
+
+- Masukannya asli: Playwright menekan tombol dan menyeret tetikus, CDP mengirim sentuhan jari. Jam halaman (`performance.now`, `setTimeout`, animasi CSS) dipalsukan per bingkai, jadi rekaman lambat tetap mulus.
+- Pemainnya program yang melihat keadaan tiap bingkai (`MAIN`: tempat mulai, tujuan, rute). Kendaraan yang akan direbut dimundurkan dari titik temu memakai lajunya sendiri; `awal` lebih besar = datang lebih lambat.
+- Kursor, tombol papan ketik, dan lingkaran jari hanya digambar saat merekam.
+- Transisi ke kamar: panel 2D ditekuk ke bidang layar 3D dengan homografi (matrix3d), layar 3D gelap sampai panelnya tiba, sesudah itu tekstur layarnya melanjutkan rekaman yang sama.
+- Atap berlubang: `discard` di dalam lingkaran pada bahan yang digandakan, garisnya dari model struktur. `Material.clone()` tidak membawa `defines`: salin sendiri, kalau tidak shader gagal.
+- Perabot yang tergabung satu mesh dipisah per bagian utuh (titik yang tersambung), bukan per segitiga; per segitiga meninggalkan serpihan.
+- Lihat setiap seperempat detik hasilnya (`fps=4,tile`), bukan hanya potret pilihan: tubuh yang meledak hanya muncul di sebagian bingkai.
+- Menekan tombol layar dijadwalkan dengan `klik(detik, pemilih)`, `geser` (penggeser), `gulir`, dan `seret` (menengok). Tempat tombol dibaca lagi tepat saat menekan, karena tombol bisa pindah atau belum muncul. Tetikus yang masih menahan dilepas dulu; kalau tidak, klik berikutnya tidak pernah sampai.
+- Kendaraan mengerem dulu sebelum orangnya turun (1,5 sampai 2 detik), dan selama itu tombol Masuk rumah tersembunyi. Beri jeda.
+- Muat interior dan model struktur sebelum merekam, dan jangan membuang elemen `#muat` (sembunyikan saja): pemuat GLB menulis ke sana.
+- `--lembar` hanya mengosongkan `renderer.render` di bingkai yang tidak dipotret. Jangan melewati `gambar()`: lalu lintas dihitung di situ dan ikut melambat.
+- Bagian yang kecil di layar (rumah terurai) didekatkan sesudah rekaman dengan filter `perspective` ber-`eval=frame`; geraknya halus sampai pecahan piksel, tidak seperti `zoompan`.
+- Bila panjang permainan berubah, sesuaikan bersama: `J` (main.mjs), `SELESAI` (tata.mjs), `S` dan daftar ketukan (suara.py), `LABEL` dan `POTONG` (gabung.mjs), lalu `outro.mjs --ulang`.
+- Pembuka (hook) dipotong dari video jadi dengan `kait.sh feed|cerita|gameplay-lanskap`: mulai tepat saat kejadiannya terlihat, suaranya sedikit lebih awal supaya dentumannya ikut. Buka tiap potongan sebagai masukan `-ss` sendiri; satu masukan dengan beberapa `trim` menahan puluhan detik gambar di memori.
+- Memori sempit: rekam satu per satu. Keluaran 0 dari pipa shell bukan bukti berhasil; cek jam berkas mp4.
+
+### Mengunggah trailernya
+
+- Story Facebook paling panjang 30 detik per video: potong di dekat 29,9 detik dan cek bingkai sambungannya.
+- Cover hanya bisa dipasang lewat **Buat reel** di Meta Business Suite (Gambar mini, Unggah gambar). Penyunting postingan biasa tidak punya pilihannya, juga untuk postingan yang sudah terjadwal.
+- Di Buat reel, "Bagikan ke Cerita" menyala sendiri. Matikan bila Story-nya dijadwalkan terpisah, supaya tidak dobel.
+- Mengganti yang sudah terjadwal: jadwalkan yang baru dulu, lalu pindahkan yang lama ke Draf. Periksa daftarnya: satu baris per akun.

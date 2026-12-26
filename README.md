@@ -28,6 +28,20 @@ Direkam bingkai demi bingkai dari halaman web, dengan blur gerak sungguhan. Musi
 
 ![Cuplikan video: mendarat di hutan, lahan diratakan, rumah dibangun, taman tumbuh, anak berlari pulang](gambar/video.jpg)
 
+## Trailer gameplay
+
+Program memainkan turnya di laptop dan ponsel dengan tombol dan sentuhan sungguhan, lalu merekamnya bingkai demi bingkai. Penutupnya: yang bermain ternyata warga di dalam rumah 3D itu sendiri. Kamera mundur, atapnya berubah jadi garis, lalu naik sampai menembus awan.
+
+![Penutup trailer: orang bekerja di kamar, atap menjadi garis, atap menutup, perumahan dari atas](gambar/trailer.jpg)
+
+Hasilnya tiga: feed 4:5, story 9:16, dan gameplay saja 16:9, ditambah cover untuk Reel. Minta ke agen:
+
+```text
+Buat trailer gameplay dari tur ini untuk feed dan story.
+```
+
+Urutan perintah dan jebakannya ada di [references/video.md](references/video.md), bagian Trailer gameplay.
+
 ## Pasang
 
 Dibuat dan dicoba di Windows 11 dengan GPU NVIDIA. Di Mac atau Linux belum dicoba; jalur Blender di `blender/gpu.sh` dan huruf di `scripts/mulai.py` perlu disesuaikan.
@@ -76,7 +90,7 @@ Buka alamat yang dicetaknya. Untuk mencoba di ponsel pada Wi-Fi yang sama, jalan
 | [SKILL.md](SKILL.md) | urutan kerja |
 | [references/bahan.md](references/bahan.md) | bahan yang perlu disiapkan |
 | [references/langkah.md](references/langkah.md) | perintah dan angka tiap tahap |
-| [references/video.md](references/video.md) | video promo, musik, narator |
+| [references/video.md](references/video.md) | video promo, trailer gameplay, musik, narator |
 | [references/jebakan.md](references/jebakan.md) | kesalahan yang sudah pernah terjadi dan obatnya |
 | `assets/templat/` | mesin lengkap: web, Blender, alat uji, perekam video |
 
