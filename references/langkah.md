@@ -82,6 +82,8 @@ Menerbitkan hanya atas izin pengguna.
 Unduhan awal 8 MB, dist 11,7 MB, ZIP 8,2 MB. Laptop GPU bawaan 100 sampai 230 fps. HP sungguhan belum diukur.
 
 ## HUD dan perpindahan tempat (26 Desember 2026)
+Susunan HP terbaru bergaya game MOBA: peta mini kotak kiri atas, tempat di atas, tongkat kiri bawah, satu tombol utama 76 px di kanan bawah dikelilingi busur kemampuan 52 px, tautan sosial 2x2 di bawah peta mini, semua panel kaca gelap tembus pandang. Tombol ikon saja, namanya di `aria-label` dan modal Cara main. Kamera ikut arah jalan menyala sejak awal di HP. Desktop tetap memakai susunan di bawah ini.
+
 Susunan yang diminta pengguna: peta mini kiri bawah (di atas tongkat pada layar sentuh), navigasi tempat berikon di tengah bawah, media sosial tepat di bawahnya, tombol aksi kanan bawah, semua setinggi dan sesudut sama lewat token CSS. Yang diganti per proyek: `kontak.sosial` dan `ikon` tiap adegan di `web/data/tur.json`.
 
 Pindah tempat memakai `web/modul/jatuh.js` (jatuh dari langit, terkapar, bangkit). Jebakan yang sudah dibayar:
@@ -118,3 +120,5 @@ Sumber gratis yang terbukti: setiap rigging Meshy yang sudah dibayar menyertakan
 - Rumah yang terangkat membuka lubang; siapkan petak tanah di bawahnya.
 - Tinggi terbang dibatasi dari atap di bawahnya, supaya tokoh dan kamera tidak masuk rumah.
 - Warna `:hover` dari `:is(...)` yang memuat #id mengalahkan `#tombol:hover`. Di ponsel sorot menempel sesudah disentuh, jadi tulisan putih bisa hilang di atas dasar pucat. Tulis `body #tombol:hover`.
+- Peramban HP hanya mengirim `click` untuk jari pertama: tombol diam selama tongkat ditahan. Pakai `pointerdown` untuk sentuhan dan `preventDefault` di `touchend` supaya click susulan tidak jatuh ke tombol yang baru muncul. Isi tombol diberi `pointer-events:none`, sebab ikon yang diganti saat disentuh memutus rangkaian sentuhnya. Uji lewat CDP `Input.dispatchTouchEvent`; `touchEnd` diisi jari yang diangkat, bukan yang tersisa.
+- Jangan menyimpan nilai bawaan ke localStorage saat halaman dibuka: bawaan yang diubah kemudian tidak akan pernah sampai ke pengunjung lama. Simpan hanya sesudah pengunjung memilih.

@@ -7,7 +7,7 @@ import argparse, hashlib, json, os, re, shutil, sys
 from pathlib import Path
 TEMPLAT = Path(__file__).resolve().parent.parent / 'assets' / 'templat'
 LEWATI = {'sumber', 'bukti', 'dist', 'hasil', '__pycache__', 'catatan', '.gpu-kunci', 'node_modules', '.git', '.cloudflare', '.wrangler', 'merek'}
-LEWATI_BERKAS = {'RENCANA.md', 'Referensi-Utama.jpg', 'logo.webp', 'papan-nama.webp', 'papan-huruf.json', 'contoh.json'}  # logo dan nama resmi tidak pernah ikut
+LEWATI_BERKAS = {'RENCANA.md', '.gitignore', '.gitattributes', 'Referensi-Utama.jpg', 'logo.webp', 'papan-nama.webp', 'papan-huruf.json', 'contoh.json'}  # logo dan nama resmi tidak pernah ikut
 CONTOH = ['azalea', 'amarilis', 'gerbang', 'mushola', 'tembok', 'struktur-', 'interior-azalea', 'tata.json', 'sekitar.json', 'tur.json', 'spek.json', 'logo.webp', 'papan-nama.webp']
 TEKS = {'.py', '.sh', '.js', '.mjs', '.json', '.html', '.css', '.md'}
 

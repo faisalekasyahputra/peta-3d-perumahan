@@ -73,7 +73,7 @@ export function buatKendali({ kamera, kanvas, tongkat, halang, lantai = () => 0,
   { // tongkat sentuh
     const tuas = tongkat.firstElementChild; let id = null;
     const gerak = ev => { const b = tongkat.getBoundingClientRect(), r = b.width / 2, x = (ev.clientX - b.x - r) / r, y = (ev.clientY - b.y - r) / r, d = Math.max(1, Math.hypot(x, y)); stik.x = x / d; stik.y = y / d; tuas.style.transform = `translate(${stik.x * r * .55}px,${stik.y * r * .55}px)`; tuju = null; };
-    tongkat.addEventListener('pointerdown', ev => { id = ev.pointerId; tongkat.setPointerCapture(id); gerak(ev); }); tongkat.addEventListener('pointermove', ev => ev.pointerId === id && gerak(ev));
+    tongkat.addEventListener('pointerdown', ev => { if (id !== null && tongkat.hasPointerCapture(id)) return; id = ev.pointerId; tongkat.setPointerCapture(id); gerak(ev); }); tongkat.addEventListener('pointermove', ev => ev.pointerId === id && gerak(ev));
     const usai = ev => { if (ev.pointerId !== id) return; id = null; stik.x = stik.y = 0; tuas.style.transform = ''; }; tongkat.addEventListener('pointerup', usai); tongkat.addEventListener('pointercancel', usai);
   }
 

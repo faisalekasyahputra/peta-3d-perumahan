@@ -36,6 +36,7 @@ Kendaraan: dekati mobil, motor, atau sepeda, lalu tombol hijau (Naik atau Rebut)
 Ki Bayu: B berubah atau kembali, T terbang atau mendarat, W A S D arah, Spasi (atau E) naik, Q turun, R Hempas lalu R lagi Pulihkan. Di ponsel semua lewat tombol. Hempas mengangkat rumah, pohon, dan kendaraan dalam jarak 95 m secara utuh; Pulihkan mengembalikan semuanya persis ke tempat semula. Mushola, gerbang berlogo, dan warga sengaja tidak ikut. Kostum dan angin ada di `web/modul/bayu.js`; jarak, laju, dan lamanya di baris awalnya.
 
 Pindah tempat (panah, daftar, menu, peta) memakai adegan jatuh dari langit di `web/modul/jatuh.js`; lamanya diatur empat angka di baris awalnya, ketukan atau tombol apa saja melewatinya. Tautan media sosial: `kontak.sosial` di `web/data/tur.json`.
+Tombol pengunjung hanya ikon; nama ada di `aria-label` dan modal Cara main (tombol tanda tanya atau I, isinya `petunjuk` di `web/modul/hud.js`). Layar penuh lewat tombol bingkai; iPhone tidak mendukungnya, jadi modal menjelaskan Tambah ke Layar Utama. Susunan HP ada di satu blok akhir `web/gaya.css`: tiap tombol punya slot (`--x`, `--y`, `--u`) di sekitar tombol utama. Tombol aksi bekerja per jari, jadi tongkat, usapan, dan tombol bisa bersamaan. Di HP kamera ikut arah jalan secara bawaan.
 Uji: `node uji-fungsi.mjs laptop`, `kecil` (375x812), `datar` (812x375) atau `hp` (390x844), termasuk pemeriksaan tombol bertumpuk di semua mode.
 
 ## Video

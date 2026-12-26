@@ -16,6 +16,12 @@ Skill untuk agen AI: siteplan, foto, dan render sebuah perumahan menjadi **tur 3
 |---|---|
 | ![Tokoh berjubah hijau di jalan paving](gambar/berubah.jpg) | ![Lapisan rumah terurai dari pondasi sampai atap](gambar/bedah.jpg) |
 
+## Di ponsel seperti game
+
+Tongkat di kiri, satu tombol utama dikelilingi tombol aksi di kanan, peta mini di atas. Beberapa jari bisa dipakai bersamaan, kamera mengikuti arah jalan, ada layar penuh, dan tombol tanda tanya membuka cara main.
+
+![Tampilan ponsel mendatar: tongkat, tombol aksi melingkar, dan peta mini](gambar/ponsel.jpg)
+
 ## Video dari dunia yang sama
 
 Direkam bingkai demi bingkai dari halaman web, dengan blur gerak sungguhan. Musik dan efek suaranya disintesis dari kode. Caranya ada di [references/video.md](references/video.md).
