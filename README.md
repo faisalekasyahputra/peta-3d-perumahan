@@ -78,4 +78,8 @@ Buka alamat yang dicetaknya. Untuk mencoba di ponsel pada Wi-Fi yang sama, jalan
 
 Rumah, gerbang, dan siteplan di templat hanya contoh supaya halamannya langsung hidup. **Ganti dengan milikmu sebelum menerbitkan**; `build.mjs` menolak membangun selama contohnya masih ada (daftarnya di `contoh.json`).
 
-Data sekitar: © OpenStreetMap contributors, lisensi ODbL. Ketinggian: SRTM, courtesy of the U.S. Geological Survey. three.js dan meshoptimizer berlisensi MIT.
+## Lisensi
+
+[MIT](LICENSE): bebas dipakai, diubah, dan dijual, asal pemberitahuan hak ciptanya tetap disertakan. Yang mengikuti lisensinya sendiri:
+
+Data sekitar (`sekitar.json`): © OpenStreetMap contributors, lisensi ODbL. Ketinggian: SRTM, courtesy of the U.S. Geological Survey. three.js dan meshoptimizer berlisensi MIT.
