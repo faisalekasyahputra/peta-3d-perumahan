@@ -1,0 +1,409 @@
+{
+ "cat_biru": {
+  "tekstur": "plester",
+  "warna": [
+   0.127,
+   0.223,
+   0.373
+  ],
+  "kasar": 0.75,
+  "logam": 0,
+  "ukuran": [
+   2,
+   2
+  ],
+  "normal": 1
+ },
+ "kayu_muda": {
+  "tekstur": "kayu",
+  "warna": [
+   0.926,
+   0.789,
+   0.593
+  ],
+  "kasar": 0.5,
+  "logam": 0,
+  "ukuran": [
+   1,
+   2
+  ],
+  "normal": 1
+ },
+ "kayu_abu": {
+  "tekstur": "kayu",
+  "warna": [
+   0.63,
+   0.543,
+   0.47
+  ],
+  "kasar": 0.55,
+  "logam": 0,
+  "ukuran": [
+   1,
+   2
+  ],
+  "normal": 1
+ },
+ "kain_biru": {
+  "tekstur": null,
+  "warna": [
+   0.6,
+   0.7,
+   0.76
+  ],
+  "kasar": 0.95,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "granit_terang": {
+  "tekstur": "granit",
+  "warna": [
+   1.282,
+   1.279,
+   1.283
+  ],
+  "kasar": 0.22,
+  "logam": 0,
+  "ukuran": [
+   1.2,
+   1.2
+  ],
+  "normal": 1
+ },
+ "kain_abu": {
+  "tekstur": null,
+  "warna": [
+   0.5,
+   0.5,
+   0.49
+  ],
+  "kasar": 0.95,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "kain_putih": {
+  "tekstur": null,
+  "warna": [
+   0.86,
+   0.86,
+   0.84
+  ],
+  "kasar": 0.95,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "kain_krem": {
+  "tekstur": null,
+  "warna": [
+   0.66,
+   0.59,
+   0.49
+  ],
+  "kasar": 0.95,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "karpet": {
+  "tekstur": null,
+  "warna": [
+   0.74,
+   0.71,
+   0.66
+  ],
+  "kasar": 1,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "lemari_biru": {
+  "tekstur": null,
+  "warna": [
+   0.62,
+   0.7,
+   0.77
+  ],
+  "kasar": 0.45,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "keramik": {
+  "tekstur": null,
+  "warna": [
+   0.9,
+   0.9,
+   0.89
+  ],
+  "kasar": 0.15,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "marmer": {
+  "tekstur": null,
+  "warna": [
+   0.87,
+   0.87,
+   0.87
+  ],
+  "kasar": 0.2,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "putih_doff": {
+  "tekstur": null,
+  "warna": [
+   0.86,
+   0.86,
+   0.85
+  ],
+  "kasar": 0.5,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "cermin": {
+  "tekstur": null,
+  "warna": [
+   0.86,
+   0.88,
+   0.89
+  ],
+  "kasar": 0.04,
+  "logam": 1,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "layar": {
+  "tekstur": null,
+  "warna": [
+   0.018,
+   0.02,
+   0.024
+  ],
+  "kasar": 0.12,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "daun": {
+  "tekstur": null,
+  "warna": [
+   0.16,
+   0.31,
+   0.1
+  ],
+  "kasar": 0.55,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "kaca_bening": {
+  "tekstur": null,
+  "warna": [
+   0.8,
+   0.88,
+   0.9
+  ],
+  "kasar": 0.04,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0,
+  "alfa": 0.1
+ },
+ "kaca_asap": {
+  "tekstur": null,
+  "warna": [
+   0.52,
+   0.48,
+   0.44
+  ],
+  "kasar": 0.08,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0,
+  "alfa": 0.3
+ },
+ "seni_krem": {
+  "tekstur": null,
+  "warna": [
+   0.86,
+   0.8,
+   0.7
+  ],
+  "kasar": 0.8,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "seni_jingga": {
+  "tekstur": null,
+  "warna": [
+   0.8,
+   0.47,
+   0.24
+  ],
+  "kasar": 0.8,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "seni_bata": {
+  "tekstur": null,
+  "warna": [
+   0.5,
+   0.2,
+   0.15
+  ],
+  "kasar": 0.8,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "seni_biru": {
+  "tekstur": null,
+  "warna": [
+   0.13,
+   0.27,
+   0.34
+  ],
+  "kasar": 0.8,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "seni_kabut": {
+  "tekstur": null,
+  "warna": [
+   0.56,
+   0.64,
+   0.68
+  ],
+  "kasar": 0.8,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "granit_gelap": {
+  "tekstur": null,
+  "warna": [
+   0.085,
+   0.088,
+   0.095
+  ],
+  "kasar": 0.2,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "nat_gelap": {
+  "tekstur": null,
+  "warna": [
+   0.1,
+   0.1,
+   0.1
+  ],
+  "kasar": 0.9,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 0
+ },
+ "bata_ringan": {
+  "tekstur": "plester",
+  "warna": [
+   0.763,
+   0.774,
+   0.763
+  ],
+  "kasar": 0.92,
+  "logam": 0,
+  "ukuran": [
+   1,
+   1
+  ],
+  "normal": 1
+ },
+ "plester": {
+  "tekstur": "plester",
+  "warna": [
+   0.603,
+   0.592,
+   0.571
+  ],
+  "kasar": 0.92,
+  "logam": 0,
+  "ukuran": [
+   1.4,
+   1.4
+  ],
+  "normal": 1
+ }
+}

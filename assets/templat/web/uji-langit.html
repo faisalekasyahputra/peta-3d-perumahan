@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Uji langit</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#dbe6ef}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+// ?t=detik membekukan waktu, ?ringan=1 versi ponsel, ?nada=ACESFilmic|AgX|Neutral, ?arah=derajat memutar pandangan setelah intro
+import * as THREE from 'three'; import { buatLangit, WARNA_CAKRAWALA, GLSL_BAYANG_AWAN } from './modul/langit.js'; import { buatIntro, DURASI } from './modul/intro.js';
+const Q = new URLSearchParams(location.search), beku = Q.has('t') ? +Q.get('t') : null;
+const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); R.toneMapping = THREE[(Q.get('nada') || 'ACESFilmic') + 'ToneMapping']; R.toneMappingExposure = +(Q.get('pajan') || 1); R.setPixelRatio(Math.min(devicePixelRatio, 2)); document.body.append(R.domElement);
+const adegan = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(45, 1, .1, 3000), matahari = new THREE.Vector3(-.45, .64, .62).normalize();
+let siap; const tunggu = new Promise(r => siap = r);
+const langit = buatLangit(THREE, { matahari, terang: +(Q.get('terang') || 1), ringan: Q.has('ringan'), muatTekstur: n => { const p = new THREE.TextureLoader().loadAsync('aset/' + n); p.then(() => setTimeout(siap)); return p; } }); adegan.add(langit.grup);
+const L = new THREE.DirectionalLight(0xfff6e8, 3); L.position.copy(matahari); adegan.add(L, new THREE.HemisphereLight(0xa8c4e8, 0x6b6250, 1.6));
+const waktuB = { value: 0 };
+const kabuti = m => { m.onBeforeCompile = s => { s.uniforms.uW = waktuB; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vD;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 q=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq=instanceMatrix*q;\n#endif\nvD=(modelMatrix*q).xyz; }');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vD; uniform float uW;' + GLSL_BAYANG_AWAN).replace('#include <opaque_fragment>', 'outgoingLight*=mix(.55,1.,bayangAwan(vD,uW));\n#include <opaque_fragment>').replace('#include <tonemapping_fragment>', `{ float j=length(vD-cameraPosition),k=1.-exp(-j*.00135*exp(-max(vD.y,0.)*.004)),p=smoothstep(140.,330.,length(vD.xz+vec2(0.,60.))); gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(${WARNA_CAKRAWALA}),max(k,p)); }\n#include <tonemapping_fragment>`); }; return m; };
+const kv = document.createElement('canvas'); kv.width = kv.height = 256; const x = kv.getContext('2d'); x.fillStyle = '#5b7a3c'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#668645'; x.fillRect(0, 0, 128, 128); x.fillRect(128, 128, 128, 128);
+const kt = new THREE.CanvasTexture(kv); kt.wrapS = kt.wrapT = THREE.RepeatWrapping; kt.repeat.set(80, 80); kt.colorSpace = THREE.SRGBColorSpace; kt.anisotropy = 8;
+const tanah = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2), kabuti(new THREE.MeshStandardMaterial({ map: kt }))); adegan.add(tanah);
+const jalan = (w, d, px, pz) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, .1, d), kabuti(new THREE.MeshStandardMaterial({ color: 0x9c958a }))); m.position.set(px, .05, pz); adegan.add(m); }; jalan(8, 230, 0, -115); jalan(300, 7, 0, 4); jalan(110, 7, -50, -62); jalan(110, 7, 50, -130);
+const M = []; for (let i = 0; i < 30; i++) for (const s of [-1, 1]) M.push([s * 11, -8 - i * 7]); for (let i = 0; i < 12; i++) { M.push([-24 - i * 7, -50], [-24 - i * 7, -74], [24 + i * 7, -118], [24 + i * 7, -142]); }
+const rumah = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 5, 10), kabuti(new THREE.MeshStandardMaterial({ color: 0xe9e6de })), M.length), atap = new THREE.InstancedMesh(new THREE.ConeGeometry(5.6, 2.6, 4).rotateY(Math.PI / 4).scale(.85, 1, 1.4), kabuti(new THREE.MeshStandardMaterial({ color: 0x55595f })), M.length), O = new THREE.Matrix4();
+M.forEach(([a, b], i) => { rumah.setMatrixAt(i, O.makeTranslation(a, 2.5, b)); atap.setMatrixAt(i, O.makeTranslation(a, 6.3, b)); }); adegan.add(rumah, atap);
+const intro = buatIntro(THREE, { kamera }); const ukur = () => { R.setSize(innerWidth, innerHeight); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }; addEventListener('resize', ukur); ukur();
+function gambar(d, dt = 1 / 60) { const { t } = intro.perbarui(d); if (Q.has('arah') && t >= 1) { kamera.rotation.set(+(Q.get('dongak') || 8) * Math.PI / 180, +Q.get('arah') * Math.PI / 180, 0, 'YXZ'); kamera.updateMatrixWorld(); } langit.aturIntro(t); waktuB.value = d; langit.perbarui(dt, kamera, d); R.render(adegan, kamera); }
+await tunggu; await new Promise(requestAnimationFrame);
+// ms per bingkai: paksa GPU selesai lewat readPixels
+window.ukurMs = (d, n = 40) => { const g = R.getContext(), b = new Uint8Array(4), h = []; for (let i = 0; i < n; i++) { const a = performance.now(); gambar(d + i * 1e-3); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, b); h.push(performance.now() - a); } h.sort((a, b) => a - b); return +h[n >> 1].toFixed(2); };
+window.gambarDi = gambar; window.kamera = kamera; window.info = R.info;
+if (beku !== null) gambar(beku); else { const m = performance.now(); let l = m; R.setAnimationLoop(n => { gambar((n - m) / 1000, (n - l) / 1000); l = n; }); }
+window.siap = true;
+</script></html>

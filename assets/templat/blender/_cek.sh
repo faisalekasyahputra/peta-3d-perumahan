@@ -1,0 +1,3 @@
+#!/bin/bash
+# bash blender/_cek.sh lembar.jpg kolom namaberkas...
+o=$1;k=$2;shift 2; cd "$(dirname "$0")/../bukti"; python ../blender/lembar_warga.py "$o" $k $(printf '%s.png ' "$@")

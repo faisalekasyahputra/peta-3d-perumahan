@@ -1,0 +1,42 @@
+{
+  "kontak": { "nama": "NamaKontak", "nomor": "0000 0000 0000", "wa": "620000000000", "sosial": [
+    {"id": "instagram", "nama": "Instagram", "url": "https://www.instagram.com/akun-contoh/"},
+    {"id": "facebook", "nama": "Facebook", "url": "https://www.facebook.com/akun-contoh"},
+    {"id": "tiktok", "nama": "TikTok", "url": "https://www.tiktok.com/@akun-contoh"},
+    {"id": "whatsapp", "nama": "WhatsApp NamaKontak", "url": "https://wa.me/620000000000"}] },
+  "adegan": [
+    { "id": "gerbang", "ikon": "gerbang", "nama": "Gerbang", "ket": "Dinding nama di kiri, Marketing Gallery di kanan.", "x": 0.6, "y": -6.5, "yaw": 0 },
+    { "id": "jalan", "ikon": "jalur", "nama": "Jalan utama", "ket": "Jalan paving dari gerbang sampai taman.", "x": -1.2, "y": 22, "yaw": -24 },
+    { "id": "arjuna", "ikon": "rumah", "nama": "Blok Arjuna", "ket": "Deretan rumah di sisi kiri jalan utama.", "x": -9, "y": 33.2, "yaw": 62 },
+    { "id": "bima", "ikon": "rumah2", "nama": "Blok Bima", "ket": "Deretan rumah di sisi kanan jalan utama.", "x": -0.2, "y": 46, "yaw": -58 },
+    { "id": "taman", "ikon": "taman", "nama": "Taman", "ket": "Ruang hijau di tengah kawasan.", "x": -1.5, "y": 105, "yaw": -78 },
+    { "id": "mushola", "ikon": "mushola", "nama": "Mushola", "ket": "Tempat ibadah di dalam kawasan.", "x": 27, "y": 174.5, "yaw": 128 }
+  ],
+  "tamu": [ { "id": "jalan", "nama": "Jalan kaki" }, { "id": "orbit", "nama": "Kelilingi rumah" }, { "id": "interior", "nama": "Masuk rumah" }, { "id": "peta", "nama": "Lihat dari atas" }, { "id": "film", "nama": "Tur otomatis" } ],
+  "kamera": [
+    { "id": "jalan", "nama": "Jalan", "kunci": "1", "petunjuk": ["Seret untuk melihat, W A S D untuk berjalan, Shift lebih cepat, klik jalan untuk ke sana", "Usap untuk melihat, pakai tongkat untuk berjalan, ketuk jalan untuk ke sana"] },
+    { "id": "orbit", "nama": "Orbit rumah", "kunci": "2", "petunjuk": ["Seret untuk mengitari rumah, roda untuk mendekat, klik rumah lain untuk pindah", "Usap untuk mengitari rumah, dua jari untuk mendekat, ketuk rumah lain untuk pindah"] },
+    { "id": "drone", "nama": "Drone", "kunci": "3", "petunjuk": ["Seret untuk melihat, W A S D untuk terbang, Q dan E untuk turun dan naik", "Usap untuk melihat, tongkat untuk terbang, tombol kanan untuk naik dan turun"] },
+    { "id": "peta", "nama": "Isometrik", "kunci": "4", "petunjuk": ["Seret untuk menggeser, roda untuk memperbesar, seret kanan untuk memutar", "Usap untuk menggeser, dua jari untuk memperbesar dan memutar"] }
+  ],
+  "pandang": [ { "id": "atas", "nama": "Atas" }, { "id": "depan", "nama": "Depan" }, { "id": "samping", "nama": "Samping" } ],
+  "gaya": [
+    { "id": "nyata", "nama": "Realistis" }, { "id": "garis", "nama": "Garis tepi" }, { "id": "clay", "nama": "Clay" },
+    { "id": "blueprint", "nama": "Blueprint" }, { "id": "kerangka", "nama": "Kerangka" }, { "id": "pondasi", "nama": "Pondasi" }
+  ],
+  "tag": [
+    { "id": "azalea", "nama": "Rumah Azalea", "aset": ["azalea"] }, { "id": "amarilis", "nama": "Rumah Amarilis", "aset": ["amarilis"] },
+    { "id": "tanaman", "nama": "Pohon dan taman", "aset": ["pohon-a", "pohon-b", "kelapa", "cemara", "semak", "rumput", "bunga", "pagar-hidup"] },
+    { "id": "perabot", "nama": "Gerbang, pagar, lampu", "aset": ["gerbang", "tembok", "lampu-jalan", "tiang-listrik", "bangku", "tempat-sampah", "papan-blok", "gardu-taman"] },
+    { "id": "mushola", "nama": "Mushola", "aset": ["mushola"] }, { "id": "warga", "nama": "Kendaraan dan orang" }, { "id": "sekitar", "nama": "Lingkungan sekitar" }, { "id": "sumbu", "nama": "Sumbu", "mati": true }
+  ],
+  "jalur": {
+    "a-intro": { "intro": 14 },
+    "b-jalan-utama": [[0, 0, -14, 1.9, 0, 2, 50], [3, 0, -2, 1.8, 0, 2, 50], [8, -1, 24, 1.7, -14, 2, 50]],
+    "c-arjuna": [[0, -5, 34, 1.7, 80, 3, 46], [6, -21, 33.6, 1.7, 38, 3, 46]],
+    "d-bima": [[0, -2.4, 30, 2.2, -30, 3, 46], [6, -2.4, 52, 2.2, -46, 3, 46]],
+    "e-drone": [[0, -52, 20, 26, -48, -22, 42], [7, -30, 104, 32, -92, -20, 42]],
+    "f-mushola": [[0, 33, 174.2, 3, 112, 2, 50], [6, 27, 174.5, 2.2, 128, 5, 50]],
+    "g-penutup": [[0, 0, 150, 16, 180, -10, 46], [7, 6, 214, 62, 180, -28, 46]]
+  }
+}

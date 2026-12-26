@@ -1,0 +1,281 @@
+{
+ "catatan": {
+  "uv": "[u0,v0,u1,v1] titik nol kiri atas gambar (flipY=false, sama dengan glTF)",
+  "warna_simpul": "r = keterbukaan tajuk (0 teduh penuh, 1 terbuka); g = bobot goyang angin (0 pangkal, 1 ujung); b = acak per kartu. Bukan warna: matikan perkalian vertexColors bawaan three.js",
+  "normal": "sudah dibulatkan ke luar tajuk; jangan dibalik di sisi belakang (hapus faceDirection)",
+  "alfa": "alphaTest 0.4 atau alphaToCoverage"
+ },
+ "daun": {
+  "tekstur": "tekstur/daun-warna.webp",
+  "normal": "tekstur/daun-normal.webp",
+  "petak": {
+   "jati-1": {
+    "uv": [
+     0.03271,
+     0.01367,
+     0.34229,
+     0.37305
+    ],
+    "ukuran": [
+     1.04,
+     1.208
+    ]
+   },
+   "jati-2": {
+    "uv": [
+     0.396,
+     0.00684,
+     0.729,
+     0.37305
+    ],
+    "ukuran": [
+     1.119,
+     1.23
+    ]
+   },
+   "kelapa": {
+    "uv": [
+     0.75488,
+     0.0249,
+     0.99512,
+     0.74805
+    ],
+    "ukuran": [
+     1.249,
+     3.76
+    ]
+   },
+   "kecil-1": {
+    "uv": [
+     0.02881,
+     0.37744,
+     0.34619,
+     0.74805
+    ],
+    "ukuran": [
+     1.066,
+     1.245
+    ]
+   },
+   "kecil-2": {
+    "uv": [
+     0.41016,
+     0.37695,
+     0.71484,
+     0.74805
+    ],
+    "ukuran": [
+     1.024,
+     1.247
+    ]
+   },
+   "cemara": {
+    "uv": [
+     0.03662,
+     0.75195,
+     0.21338,
+     0.99805
+    ],
+    "ukuran": [
+     0.382,
+     0.532
+    ]
+   },
+   "semak": {
+    "uv": [
+     0.26221,
+     0.75195,
+     0.48779,
+     0.99805
+    ],
+    "ukuran": [
+     0.397,
+     0.433
+    ]
+   },
+   "rumput": {
+    "uv": [
+     0.52441,
+     0.78564,
+     0.72559,
+     0.99805
+    ],
+    "ukuran": [
+     0.274,
+     0.289
+    ]
+   },
+   "bunga-1": {
+    "uv": [
+     0.75488,
+     0.77197,
+     0.87012,
+     0.99805
+    ],
+    "ukuran": [
+     0.212,
+     0.416
+    ]
+   },
+   "bunga-2": {
+    "uv": [
+     0.88574,
+     0.77246,
+     0.98926,
+     0.99805
+    ],
+    "ukuran": [
+     0.19,
+     0.415
+    ]
+   }
+  }
+ },
+ "pohon_jauh": {
+  "tekstur": "tekstur/pohon-jauh.webp",
+  "petak": {
+   "pohon-a": {
+    "uv": [
+     0.0,
+     0.0,
+     0.3125,
+     1.0
+    ],
+    "ukuran": [
+     7.5,
+     12.0
+    ]
+   },
+   "pohon-b": {
+    "uv": [
+     0.3125,
+     0.0,
+     0.65625,
+     0.68359
+    ],
+    "ukuran": [
+     9.65,
+     9.595
+    ]
+   },
+   "kelapa": {
+    "uv": [
+     0.65625,
+     0.0,
+     0.92188,
+     0.79688
+    ],
+    "ukuran": [
+     7.4,
+     11.1
+    ]
+   },
+   "cemara": {
+    "uv": [
+     0.92188,
+     0.0,
+     1.0,
+     0.4375
+    ],
+    "ukuran": [
+     1.44,
+     4.032
+    ]
+   },
+   "pohon-a-atas": {
+    "uv": [
+     0.3125,
+     0.6875,
+     0.46875,
+     1.0
+    ],
+    "ukuran": [
+     7.5,
+     7.5
+    ]
+   },
+   "pohon-b-atas": {
+    "uv": [
+     0.46875,
+     0.6875,
+     0.625,
+     1.0
+    ],
+    "ukuran": [
+     9.65,
+     9.65
+    ]
+   }
+  }
+ },
+ "model": {
+  "pohon-a": {
+   "segitiga": [
+    5588,
+    800,
+    4
+   ],
+   "lebar": 7.35,
+   "tinggi": 11.23
+  },
+  "pohon-b": {
+   "segitiga": [
+    5724,
+    790,
+    4
+   ],
+   "lebar": 9.47,
+   "tinggi": 8.78
+  },
+  "kelapa": {
+   "segitiga": [
+    2824,
+    436,
+    4
+   ],
+   "lebar": 6.9,
+   "tinggi": 10.65
+  },
+  "cemara": {
+   "segitiga": [
+    3304,
+    516,
+    4
+   ],
+   "lebar": 1.41,
+   "tinggi": 3.5
+  },
+  "semak": {
+   "segitiga": [
+    392,
+    80
+   ],
+   "lebar": 1.11,
+   "tinggi": 0.89
+  },
+  "pagar-hidup": {
+   "segitiga": [
+    1560,
+    260
+   ],
+   "lebar": 2.49,
+   "tinggi": 1.0
+  },
+  "rumput": {
+   "segitiga": [
+    24,
+    4
+   ],
+   "lebar": 0.33,
+   "tinggi": 0.28
+  },
+  "bunga": {
+   "segitiga": [
+    392,
+    80
+   ],
+   "lebar": 0.89,
+   "tinggi": 0.7
+  }
+ }
+}

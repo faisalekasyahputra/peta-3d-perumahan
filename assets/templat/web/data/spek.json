@@ -1,0 +1,53 @@
+{
+ "rumah": "azalea",
+ "lapisan": [
+  {
+   "id": "pondasi",
+   "nama": "Pondasi",
+   "isi": "Pasangan batu belah",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  },
+  {
+   "id": "lantai",
+   "nama": "Lantai",
+   "isi": "Granit",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  },
+  {
+   "id": "dinding",
+   "nama": "Dinding",
+   "isi": "Bata ringan, plester, acian mortar, cat",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  },
+  {
+   "id": "kusen",
+   "nama": "Kusen, pintu, jendela",
+   "isi": "Kusen aluminium dan kaca, pintu fabrikasi finishing HPL",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  },
+  {
+   "id": "sanitair",
+   "nama": "Sanitair",
+   "isi": "Kloset jongkok, septictank, sumur resapan",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  },
+  {
+   "id": "plafon",
+   "nama": "Plafon",
+   "isi": "Gypsumboard, rangka hollow galvanis",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  },
+  {
+   "id": "rangka-atap",
+   "nama": "Rangka atap",
+   "isi": "Baja ringan",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  },
+  {
+   "id": "atap",
+   "nama": "Penutup atap",
+   "isi": "Galvalum pasir",
+   "sumber": "contoh; tulis brosur dan tanggalnya di sini"
+  }
+ ]
+}

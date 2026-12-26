@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Uji sekitar</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+// ?k=x,y,z&t=x,y,z kamera dan sasaran (koordinat kawasan), ?pudar=mulai,selesai, ?pekat=, ?ringan=1
+import * as THREE from 'three'; import { buatBahan, U } from './modul/bahan.js'; import { buatSekitar } from './modul/sekitar.js';
+const Q = new URLSearchParams(location.search), V = n => { const [x, y, z] = Q.get(n).split(',').map(Number); return new THREE.Vector3(x, z, -y); }, ringan = Q.has('ringan');
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.toneMapping = THREE.ACESFilmicToneMapping; R.setSize(innerWidth, innerHeight); document.body.append(R.domElement);
+const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .12, 1600); s.background = U.uKabut.value.clone();
+const m = new THREE.DirectionalLight(0xfff4e6, 3); m.position.set(-.45, .64, .62); U.uMatahari.value.copy(m.position).normalize(); s.add(m);
+if (Q.has('pudar')) U.uPudar.value.set(...Q.get('pudar').split(',').map(Number)); if (Q.has('pekat')) U.uPekat.value = +Q.get('pekat');
+const muat = u => fetch(u).then(r => r.json()), [data, tata, B] = await Promise.all([muat('aset/sekitar.json'), muat('aset/tata.json'), buatBahan({ renderer: R, ringan, muatTekstur: n => new THREE.TextureLoader().loadAsync('aset/' + n) })]);
+const t0 = performance.now(), { grup } = buatSekitar(THREE, { data, bahan: B.bahan, ringan }), ms = performance.now() - t0; s.add(grup);
+const datar = (P, z, n) => { const h = new THREE.Shape(P.map(p => new THREE.Vector2(...p))), g = new THREE.ShapeGeometry(h); g.rotateX(-Math.PI / 2); g.translate(0, z, 0); s.add(new THREE.Mesh(g, B.bahan(n))); };
+datar([[-530, -490], [570, -490], [570, 610], [-530, 610]], -.10, 'rumput'); datar(tata.desa, -.05, 'aspal'); tata.paving.forEach(P => datar(P, -.015, 'paving'));
+c.position.copy(V('k')); c.lookAt(V('t')); R.render(s, c);
+let salah = 0; grup.traverse(o => { if (o.isMesh) { const p = o.geometry.attributes.position; for (let i = 0; i < p.array.length; i++) if (!isFinite(p.array[i])) salah++; } });
+document.body.dataset.siap = JSON.stringify({ ms: +ms.toFixed(1), panggil: R.info.render.calls, salah, mesh: grup.children.map(o => [o.name, (o.geometry.index || o.geometry.attributes.position).count / 3]) });
+</script></html>

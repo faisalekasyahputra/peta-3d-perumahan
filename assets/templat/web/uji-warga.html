@@ -1,0 +1,22 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uji warga dan kendaraan</title>
+<style>html,body{margin:0;height:100%;background:#cfd9e2;font:14px system-ui}canvas{display:block}#t{position:fixed;left:10px;top:10px;color:#123;white-space:pre}</style><div id="t">memuat</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+// Uji mandiri modul warga. ?kamera=x,y,z,tx,ty,tz (koordinat kawasan) ?asli=1 memakai aset/tata.json ?ringan=1
+import * as THREE from 'three'; import { GLTFLoader } from './vendor/jsm/loaders/GLTFLoader.js'; import { MeshoptDecoder } from './vendor/jsm/libs/meshopt_decoder.module.js'; import { buatWarga, buatLintasan } from './modul/warga.js';
+const arg = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); document.body.append(R.domElement); R.toneMapping = THREE.NeutralToneMapping;
+const A = new THREE.Scene(); A.background = new THREE.Color(0xcfd9e2); const K = new THREE.PerspectiveCamera(45, 1, .1, 900);
+const langit = new THREE.Scene(); langit.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float h=normalize(p).y;vec3 c=h>0.?mix(vec3(.95,.97,1.),vec3(.30,.48,.80),pow(h,.6)):vec3(.30,.28,.25);gl_FragColor=vec4(c,1.);}' })));
+A.environment = new THREE.PMREMGenerator(R).fromScene(langit).texture; A.environmentIntensity = .75; const m = new THREE.DirectionalLight(0xfff6ea, 2.6); m.position.set(-45, 70, 55); A.add(m);
+const tanah = new THREE.Mesh(new THREE.PlaneGeometry(500, 500).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x8d877b, roughness: .95 })); A.add(tanah); const kisi = new THREE.GridHelper(100, 100, 0x777770, 0x7d786e); kisi.position.y = .004; A.add(kisi);
+const pemuat = new GLTFLoader().setPath('./aset/').setMeshoptDecoder(MeshoptDecoder), kas = {}, muat = n => kas[n] ||= pemuat.loadAsync(n + '.glb');
+const contoh = { jalur: [...[0, 1, 2, 3, 4].map(i => ({ jenis: 'orang', titik: [[-6 + i * 1.6, 1], [-6 + i * 1.6, 9], [-4.6 + i * 1.6, 9.8]], putar: false })), { jenis: 'orang', model: 'orang-bapak', klip: 'sapu', titik: [[4.5, 2]], arah: .4 }, { jenis: 'orang', model: 'orang-remaja', klip: 'lambai', titik: [[6.2, 2]], arah: 0 }, { jenis: 'orang', model: 'orang-ibu', titik: [[7.8, 2]], arah: 0 },
+  ...['mobil', 'mobil', 'motor', 'sepeda'].map((jenis, i) => ({ jenis, titik: [[-14 - i * 2.6, -8 - i * 2.6], [16 + i * 2.6, -8 - i * 2.6], [16 + i * 2.6, 16 + i * 2.6], [-14 - i * 2.6, 16 + i * 2.6]], putar: true }))],
+  parkir: [...[0, 1, 2, 3].map(i => ({ jenis: 'mobil', x: 9 + i * 0 , y: 0 + i * 3.2, arah: -1.57 })), { jenis: 'motor', x: -8.5, y: 3, arah: .5 }, { jenis: 'sepeda', x: -9.8, y: 3, arah: .5 }] };
+const tata = arg.has('asli') ? await (await fetch('./aset/tata.json')).json() : contoh, w = await buatWarga(THREE, muat, tata, { ringan: arg.has('ringan') }); A.add(w.grup);
+const kam = (arg.get('kamera') || '6,-10,3.4,0,3,.8').split(',').map(Number), pasang = k => { K.position.set(k[0], k[2], -k[1]); K.lookAt(k[3], k[5], -k[4]); K.updateMatrixWorld(); }; pasang(kam);
+const ukur = () => { R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, innerHeight); K.aspect = innerWidth / innerHeight; K.updateProjectionMatrix(); }; addEventListener('resize', ukur); ukur();
+const langkah = (dt, n = 1) => { for (let i = 0; i < n; i++) w.perbarui(dt, K); R.render(A, K); };
+window.uji = { THREE, R, A, K, w, tata, pasang, langkah, buatLintasan, muat, jeda: false };
+let l = performance.now(), ms = 0, n = 0; R.setAnimationLoop(t => { const dt = (t - l) / 1000; l = t; if (uji.jeda) return; const a = performance.now(); w.perbarui(dt, K); ms += performance.now() - a; R.render(A, K); if (++n === 60) { document.querySelector('#t').textContent = `${w.jumlah} benda  perbarui ${(ms / 60).toFixed(2)} ms  gambar ${R.info.render.calls}  segitiga ${R.info.render.triangles}`; ms = n = 0; } });
+</script></html>
